@@ -1,0 +1,1 @@
+"use strict";$(document).ready(function(){$(".info__icon").click(function(){var $this=$(this);$this.hasClass("icon-step-off")?$this.removeClass("icon-step-off").addClass("icon-setp-on"):$this.removeClass("icon-setp-on").addClass("icon-step-off")})});
