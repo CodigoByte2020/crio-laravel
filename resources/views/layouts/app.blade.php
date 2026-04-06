@@ -10,6 +10,7 @@
 
     <!-- Bootstrap CSS (solo estilos, sin JS) -->
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- CSS del proyecto -->
     <link rel="stylesheet" href="{{ asset('css/estilos.min.css') }}">
@@ -52,6 +53,12 @@
                     <a href="/productos/pollo" class="site-header__link pollo">
                         <img src="/assets/img/menu/icon-pollo.png" alt="Grupo Crío" class="site-header__link-image">
                         <p class="site-header__link-text"><b>Pollo</b> fresco</p>
+                    </a>
+                </li>
+                <li class="site-header__linklist-item">
+                    <a href="/recipes/kanban" class="site-header__link pollo">
+                        <img src="/assets/img/menu/recipes.png" alt="Grupo Crío" class="site-header__link-image">
+                        <p class="site-header__link-text"><b>Recetas</b></p>
                     </a>
                 </li>
                 <li class="site-header__linklist-item">

@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\RecipeController;
 
 // Función helper para detectar mobile (si no quieres usar el helper global aún)
 if (!function_exists('isMobile')) {
@@ -63,8 +65,10 @@ Route::get('/aviso-de-privacidad', function () {
 // Rutas de productos (catálogo)
 // Antes en CI3 eran vistas separadas productos.huevo y productos.pollo
 // Ahora una sola ruta dinámica maneja ambas categorías via HomeController@catalogo
-use App\Http\Controllers\HomeController;
 
 Route::get('/productos/{categoria}', [HomeController::class, 'catalogo'])
      ->name('catalogo')
      ->where('categoria', 'pollo|huevo');
+
+Route::get('/recipes/kanban', [RecipeController::class, 'recipes_kanban']);
+Route::get('/recipes/detail', [RecipeController::class, 'recipe_detail']);
