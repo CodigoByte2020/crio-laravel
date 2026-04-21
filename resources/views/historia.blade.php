@@ -19,7 +19,7 @@
     </article>
     <div class="products_hoja_right_historia">
         <picture>
-            <img src="/assets/img/historia/Hoja1.png" alt="Hoja Verde" srcset="">
+            <img src="/assets/img/historia/Hoja1-1024px.png" alt="Hoja Verde" srcset="">
         </picture>
     </div>
     <div class="text-center pos-r zi-3 intro">
@@ -177,7 +177,7 @@
     </div>
     <div class="products_hoja_left_historia">
         <picture>
-            <img src="/assets/img/historia/Hoja1.png" alt="Hoja Verde" srcset="">
+            <img src="/assets/img/historia/Hoja1-1024px.png" alt="Hoja Verde" srcset="">
         </picture>
     </div>
     <div class="historia__bg">

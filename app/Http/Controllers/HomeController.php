@@ -60,6 +60,8 @@ public function catalogo(string $categoria)
     //
     // Por ahora se usan colecciones vacías para que la vista funcione sin errores.
 
+
+
     return view('catalogo', [
         'title'        => ucfirst($categoria),
         'description'  => "Haz tu pedido de {$categoria} Crío hasta tu hogar o negocio desde nuestro sitio web",
@@ -73,4 +75,23 @@ public function catalogo(string $categoria)
     ]);
 }
 
+public function terminos()
+{
+    return view('terminos-de-uso', [
+        'title'        => 'Términos de uso',
+        'description'  => 'Términos y condiciones de uso',
+        'menu_position' => 'top',
+        'is_mobile'    => $this->agent->isMobile()
+    ]);
 }
+    public function aviso()
+    {
+        return view('aviso-de-privacidad', [
+            'title'        => 'Aviso de privacidad',
+            'description'  => 'Aviso de privacidad de Grupo Crío',
+            'menu_position' => 'top',
+            'is_mobile'    => $this->agent->isMobile()
+        ]);
+    }
+
+} // <- esta es la que falta

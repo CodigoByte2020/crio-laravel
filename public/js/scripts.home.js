@@ -667,32 +667,37 @@ var home = function() {
                 errorPlacement: function errorPlacement(error, element) {
                     error.insertAfter($(element).parent());
                 },
-                submitHandler: function submitHandler(form) {
-                    var verify_captcha = grecaptcha.getResponse();
-                    if (verify_captcha.length == 0) {
-                        elems.contact_form_error.removeClass("hide");
-                    } else {
-                        data = {
-                            name: form.name.value,
-                            tel: form.tel.value,
-                            mail: form.mail.value,
-                            sendto: form.sendto.value,
-                            message: form.message.value
-                        };
-                        $.ajax({
-                            type: "post",
-                            url: "send-contact",
-                            data: data,
-                            success: function success(response) {
-                                console.log(response);
-                                elems.contact_form_error.addClass("hide");
-                                elems.contact_form_button.prop("disabled", true).addClass("disabled").text("Enviado");
-                                elems.contact_form.trigger("reset");
-                                elems.contact_form_success.removeClass("hide");
-                            }
-                        });
-                    }
-                }
+
+                // Funcion para Formulario modificada para conectar con mailtrap    
+submitHandler: function(form) {
+
+    var data = {
+        _token:   $('meta[name="csrf-token"]').attr('content'),
+        name:     form.name.value,
+        tel:      form.tel.value,
+        mail:     form.mail.value,
+        location: form.location.value,
+        sendto:   form.sendto.value,
+        message:  form.message.value,
+        'cf-turnstile-response': window.turnstileToken || '',
+    };
+
+    $.ajax({
+        type: 'POST',
+        url: '/send-contact',
+        data: data,
+        success: function(response) {
+            elems.contact_form_error.addClass('hide');
+            elems.contact_form_button.prop('disabled', true).addClass('disabled').text('Enviado');
+            elems.contact_form.trigger('reset');
+            elems.contact_form_success.removeClass('hide');
+        },
+        error: function(xhr) {
+            console.log(xhr.responseText);
+            console.log(JSON.parse(xhr.responseText));
+        }
+    });
+}
             });
         },
         cv: function cv() {

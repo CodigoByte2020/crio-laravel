@@ -10,7 +10,14 @@
 @endpush
 
 @push('scripts')
+    <script>
+        function onTurnstileSuccess(token) {
+            window.turnstileToken = token;
+        }
+    </script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <script src="{{ asset('js/scripts.home.js') }}"></script>
+
 
     <script>
     document.addEventListener("DOMContentLoaded", function () {
@@ -51,9 +58,6 @@
     });
     </script>
 
-    @if ($ip !== "201.99.103.119" && $ip !== "201.99.103.104")
-        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    @endif
 @endpush
 
 @section('content')
@@ -242,7 +246,7 @@
                 <source type="image/png" media="(max-width: 480px)" srcset="/assets/img/home/products/hoja-left-480.png">
                 <source type="image/png" media="(max-width: 768px)" srcset="/assets/img/home/products/hoja-left-768.png">
                 <source type="image/png" media="(max-width: 1024px)" srcset="/assets/img/home/products/hoja-left-1024.png">
-                <img class="bg-layer__img start-scene-three-image lazy" src="/assets/img/home/products/hoja-left.png" alt="Grupo Crío">
+                <img class="bg-layer__img start-scene-three-image lazy" src="/assets/img/home/products/hoja-left-1024.png" alt="Grupo Crío">
             </picture>
         </div>
         <div class="products container pos-r zi-2">
@@ -415,8 +419,8 @@
             <div class="certs__bg-image__wrapper top products_hoja_right">
                 <div>
                     <picture class="lazy">
-                        <source type="image/png" data-srcset="/assets/img/home/products/Hoja1.png">
-                        <img class="certs__bg-image" data-srcset="/assets/img/home/products/Hoja1.png" alt="Grupo Crío">
+                        <source type="image/png" data-srcset="/assets/img/home/products/Hoja1-1024px.png">
+                        <img class="certs__bg-image" data-srcset="/assets/img/home/products/Hoja1-1024px.png" alt="Grupo Crío">
                     </picture>
                 </div>
             </div>
@@ -425,7 +429,7 @@
                     <source type="image/png" media="(max-width: 480px)" srcset="/assets/img/home/products/hoja-left-480.png">
                     <source type="image/png" media="(max-width: 768px)" srcset="/assets/img/home/products/hoja-left-768.png">
                     <source type="image/png" media="(max-width: 1024px)" srcset="/assets/img/home/products/hoja-left-1024.png">
-                    <img class="" src="/assets/img/home/products/hoja-left.png" alt="Grupo Crío">
+                    <img class="" src="/assets/img/home/products/hoja-left-1024.png" alt="Grupo Crío">
                 </picture>
             </div>
         </div>
@@ -711,10 +715,14 @@
                                 <div class="form__message--error hide" id="contact-form-error">
                                     <p class="form__error">Comprueba que no eres un robot</p>
                                 </div>
-                                <!-- SItekey para PRD -->
-                                <div class="g-recaptcha" data-sitekey="6Lc68cYZAAAAAEdvmA_15keCfMGUvL17ebvVYtvV"></div>
-                                <!-- SItekey para QA -->
-                                <!-- <div class="g-recaptcha" data-sitekey="6LeCFMwaAAAAAO9MSmEPX7LrIEj30UNxMvKeAsGQ"></div> -->
+                                
+                                <!-- Turnstile -->
+                                <div class="cf-turnstile" 
+                                    data-sitekey="{{ config('services.turnstile.key') }}"
+                                    data-callback="onTurnstileSuccess">
+                                </div>
+                                <!-- Turnstile cierre -->
+
                                 <div class="form__field button-container text-right">
                                     <button type="submit" class="button orange" id="contact-form-button">Enviar</button>
                                 </div>
