@@ -62,13 +62,10 @@ Route::get('/aviso-de-privacidad', function () {
     ]);
 });
 
-// Rutas de productos (catálogo)
-// Antes en CI3 eran vistas separadas productos.huevo y productos.pollo
-// Ahora una sola ruta dinámica maneja ambas categorías via HomeController@catalogo
-
 Route::get('/productos/{categoria}', [HomeController::class, 'catalogo'])
-     ->name('catalogo')
-     ->where('categoria', 'pollo|huevo');
+    ->name('catalogo')
+    ->where('categoria', 'pollo|huevo');
 
-Route::get('/recipes/kanban', [RecipeController::class, 'recipes_kanban']);
-Route::get('/recipes/detail', [RecipeController::class, 'recipe_detail']);
+Route::get('/recipes/kanban', [RecipeController::class, 'recipes_kanban'])->name('recipes.kanban');
+Route::get('/recipes/detail/{recipeId}', [RecipeController::class, 'recipe_detail'])->name('recipes.detail');
+Route::post('/recipes/{recipeId}/rate', [RecipeController::class, 'rate_recipe'])->name('recipes.rate');
