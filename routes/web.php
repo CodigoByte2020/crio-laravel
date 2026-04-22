@@ -18,7 +18,7 @@ Route::get('/', function () {
         'title' => 'Inicio',
         'description' => 'Página principal de Grupo Crío',
         'menu_position' => 'top',
-        'is_mobile' => isMobile()  // 👈 Agregamos esto
+        'is_mobile' => isMobile()  
     ]);
 });
 
@@ -28,7 +28,7 @@ Route::get('/historia', function () {
         'title' => 'Nuestra historia',
         'description' => 'A lo largo de nuestra historia...',
         'menu_position' => 'top',
-        'is_mobile' => isMobile()  // 👈 Agregamos esto
+        'is_mobile' => isMobile()  
     ]);
 });
 
@@ -38,29 +38,16 @@ Route::get('/quienes-somos', function () {
         'title' => 'Quiénes somos',
         'description' => 'Conoce a Grupo Crío',
         'menu_position' => 'top',
-        'is_mobile' => isMobile()  // 👈 Agregamos esto
+        'is_mobile' => isMobile()  
     ]);
 });
 
-// Términos de uso
-Route::get('/terminos-de-uso', function () {
-    return view('terminos-de-uso', [
-        'title' => 'Términos de uso',
-        'description' => 'Términos y condiciones de uso',
-        'menu_position' => 'top',
-        'is_mobile' => isMobile()  // 👈 Agregamos esto
-    ]);
-});
+Route::get('/terminos-de-uso', [HomeController::class, 'terminos'])->name('terminos');
+Route::get('/aviso-de-privacidad', [HomeController::class, 'aviso'])->name('aviso');
 
-// Aviso de privacidad
-Route::get('/aviso-de-privacidad', function () {
-    return view('aviso-de-privacidad', [
-        'title' => 'Aviso de privacidad',
-        'description' => 'Aviso de privacidad de Grupo Crío',
-        'menu_position' => 'top',
-        'is_mobile' => isMobile()  // 👈 Agregamos esto
-    ]);
-});
+
+// Ruta para formulario 
+Route::post('/send-contact', [App\Http\Controllers\ContactController::class, 'send']);
 
 Route::get('/productos/{categoria}', [HomeController::class, 'catalogo'])
     ->name('catalogo')

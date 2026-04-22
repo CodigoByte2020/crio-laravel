@@ -1689,3 +1689,76 @@
     justify-content: flex-end;
 	right: -1%;  
 }
+/* Modal de aviso */
+.background-color {
+    background-color: rgba(0,0,0,0.4);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999998;
+    padding-top: 50px;
+    overflow: auto;
+    display: none;
+}
+
+.borderRadious {
+    border-radius: 15px;
+}
+
+#myModal .modal-dialog {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+#myModal .modal-content {
+    background-color: #fefefe;
+    border-radius: 16px;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19);
+    animation: animatetop 0.9s;
+}
+
+#myModal .modal-header {
+    padding: 8px;
+    background-color: #cad7d8;
+    color: black;
+    border-radius: 16px 16px 0 0;
+}
+
+#myModal .modal-body {
+    padding: 2px 16px;
+}
+
+#myModal .close {
+    color: white;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#myModal .close:hover {
+    color: #000;
+}
+
+@keyframes animatetop {
+    from { top: -300px; opacity: 0; }
+    to   { top: 0; opacity: 1; }
+}
+#myModal .modal-footer .btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: white;
+    padding: 6px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#myModal .modal-footer {
+    padding: 8px;
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid #dee2e6;
+}

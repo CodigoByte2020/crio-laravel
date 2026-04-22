@@ -4,13 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-
+    <meta name="csrf-token" content="{{ csrf_token() }}"> <!-- Prueba de mailertrap -->
     <meta name="description" content="{{ $description ?? '' }}">
     <title>{{ $title ?? 'Grupo Crío' }} | Grupo Crío</title>
-
-    <!-- Bootstrap CSS (solo estilos, sin JS) -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- CSS del proyecto -->
     <link rel="stylesheet" href="{{ asset('css/estilos.min.css') }}">
@@ -20,6 +16,34 @@
 </head>
 
 <body id="body">
+
+@if(request()->is('/'))
+    <div class="background-color" id="myModal">
+        <div class="modal-dialog">
+            <div class="modal-content borderRadious">
+                <div class="modal-header">
+                    <h4 class="modal-title">Aviso</h4>
+                    <button type="button" class="close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <img id="Image0" src="{{ asset('assets/img/Avisos/avisoPishing271120.png') }}" alt="AvisoPishing" class="img-fluid">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" id="btnClose">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay btn-close-order" id="body-overlay"></div>
+
+    <div id="loading">
+        <div id="loading-container">
+            <img src="{{ asset('assets/img/logoCrio_web.png') }}" alt="Grupo Crío">
+            <p>Cargando</p>
+        </div>
+    </div>
+@endif
 
     {{-- HEADER / MENU --}}
 <header class="site-header {{ $menu_position ?? 'top' }}">
@@ -176,21 +200,37 @@
         </div>
    </footer>
 
-<!-- 1. isMobile y variables globales PRIMERO -->
+<!-- 1. Variables globales -->
 <script>
     window.isMobile = @json(isset($is_mobile) && $is_mobile);
     window.windowWidth = window.innerWidth;
     window.windowHeight = window.innerHeight;
 </script>
 
-<!-- 2. scripts.base.js ya incluye jQuery, GSAP, ScrollMagic, Parallax y jQuery Validate -->
+<!-- 2. scripts.base.js PRIMERO (contiene jQuery adentro) -->
 @if(!($is_mobile ?? false))
     <script src="{{ asset('js/scripts.base.js') }}"></script>
 @else
     <script src="{{ asset('js/scripts.base_mobile.js') }}"></script>
 @endif
 
-<!-- 3. Scripts específicos de cada página -->
+<!-- 3. Bootstrap DESPUÉS de jQuery -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- 4. Scripts de cada página al final -->
+<script>
+    // Ocultar loading cuando la página termina de cargar
+    $(window).on('load', function() {
+        $('#loading').fadeOut(300);
+    });
+    
+    // Seguro de emergencia: si tarda más de 5s, ocultar de todos modos
+    setTimeout(function() {
+        $('#loading').fadeOut(300);
+    }, 5000);
+</script>
+
+
 @stack('scripts')
 </body>
 </html>

@@ -56,4 +56,23 @@ class HomeController extends Controller
             'catalogo'     => $catalogo,
         ]);
     }
+
+    public function terminos()
+    {
+        return view('terminos-de-uso', [
+            'title'        => 'Términos de uso',
+            'description'  => 'Términos y condiciones de uso',
+            'menu_position' => 'top',
+            'is_mobile'    => $this->agent->isMobile()
+        ]);
+    }
+    public function aviso()
+    {
+        return view('aviso-de-privacidad', [
+            'title'        => 'Aviso de privacidad',
+            'description'  => 'Aviso de privacidad de Grupo Crío',
+            'menu_position' => 'top',
+            'is_mobile'    => $this->agent->isMobile()
+        ]);
+    }
 }
