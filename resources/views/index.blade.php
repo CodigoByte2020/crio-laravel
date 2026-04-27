@@ -444,7 +444,7 @@
                 </div>
             </div>
             <div class="certs__content-top">
-            <p class="certs__content-top__text animated fadeInDownShort container-top-textalign">Somos una empresa certificada, lo que nos  permite <span>garantizar la calidad</span> en cada uno de nuestros productos, desde que iniciamos con el proceso de crianza y alimentación de nuestras aves en granjas, hasta que llega a tu mesa.</p>
+            <p class="certs__content-top__text animated fadeInDownShort container-top-textalign">Somos una empresa certificada, lo que nos  permite garantizar la calidad en cada uno de nuestros productos, desde que iniciamos con el proceso de crianza y alimentación de nuestras aves en granjas, hasta que llega a tu mesa.</p>
             </div>
 
             <div class="certs__content-swiper">
@@ -718,7 +718,7 @@
                                 
                                 <!-- Turnstile -->
                                 <div class="cf-turnstile" 
-                                    data-sitekey="{{ config('services.turnstile.key') }}"
+                                    data-sitekey="{{ config('services.turnstile.sitekey') }}"
                                     data-callback="onTurnstileSuccess">
                                 </div>
                                 <!-- Turnstile cierre -->

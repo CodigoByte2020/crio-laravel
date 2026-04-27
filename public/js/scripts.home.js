@@ -857,3 +857,8 @@ $(window).resize(function () {
         home.resize();
     }
 });
+
+// Después de un error, resetear el captcha
+if (typeof turnstile !== 'undefined') {
+    turnstile.reset();
+}

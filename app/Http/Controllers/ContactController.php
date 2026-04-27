@@ -5,7 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Mail\ContactMail;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Http; // <- Agregar esto
+use Illuminate\Support\Facades\Http; //
+use Illuminate\Support\Facades\Log;
 
 class ContactController extends Controller
 {
@@ -21,29 +22,37 @@ class ContactController extends Controller
             'cf-turnstile-response' => 'required',
         ]);
 
-        // Verificar token con Cloudflare
-        $turnstile = Http::asForm()->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
-            'secret'   => config('services.turnstile.secret'),
-            'response' => $request->input('cf-turnstile-response'),
-            'remoteip' => $request->ip(),
-        ]);
 
-        if (! $turnstile->json('success')) {
-            return response()->json(['error' => 'Captcha inválido'], 422);
-        }
+        
+// Verificar token con Cloudflare
+$turnstile = Http::withOptions(['verify' => false])
+    ->asForm()
+    ->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
+        'secret'   => config('services.turnstile.secret'),
+        'response' => $request->input('cf-turnstile-response'),
+        'remoteip' => $request->ip(),
+    ]);
 
-        $data = $request->only(['name', 'tel', 'mail', 'location', 'message', 'sendto']);
+Log::info('Turnstile response', $turnstile->json() ?? []);
 
-        $sendto = $this->resolveSendto($data['sendto']);
+if (! $turnstile->json('success')) {
+    return response()->json([
+        'error'  => 'Captcha inválido',
+        'detail' => $turnstile->json()
+    ], 422);
+}
 
-        Mail::to($sendto['to'])
-            ->cc($sendto['cc'])
-            ->bcc('dsaldana@dtb-c.com')
-            ->send(new ContactMail($data));
+$data = $request->only(['name', 'tel', 'mail', 'location', 'message', 'sendto']);
 
-        return response('enviado', 200);
-    }
+$sendto = $this->resolveSendto($data['sendto']);
 
+Mail::to($sendto['to'])
+    ->cc($sendto['cc'])
+    ->bcc('dsaldana@dtb-c.com')
+    ->send(new ContactMail($data));
+
+return response('enviado', 200);
+  }
     private function resolveSendto(string $sendto): array
     {
         $cc = 'mperez@crio.com.mx';

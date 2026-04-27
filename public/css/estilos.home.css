@@ -1762,3 +1762,17 @@
     justify-content: flex-end;
     border-top: 1px solid #dee2e6;
 }
+
+.start__content-text.startSectionFont {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 19px;
+    text-align: justify;
+}
+.certs__content-top__text.container-top-textalign {
+    color: white;
+    text-align: center;
+    font-size: 15px;
+}
+img[src="/assets/img/menu/recipes.png"] {
+    filter: invert(1);
+}
