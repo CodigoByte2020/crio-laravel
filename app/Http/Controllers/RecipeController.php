@@ -19,7 +19,7 @@ class RecipeController extends Controller
         })->where('published', true)
         ->orderBy('video_url', 'desc')
         ->orderBy('created_at', 'desc')
-        ->paginate(6);
+        ->paginate(9);
         return view('recipes.recipes_kanban', [
             'categories' => $categories,
             'recipes'    => $recipes,

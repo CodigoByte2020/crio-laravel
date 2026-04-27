@@ -13,16 +13,21 @@ use App\Models\Recipe;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
 class RecipeResource extends Resource
 {
     protected static ?string $model = Recipe::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-book-open';
 
-    protected static ?string $recordTitleAttribute = 'title';
+    protected static ?string $recordTitleAttribute = 'name';
+
+    protected static ?string $navigationLabel = 'Recetas';
+
+    protected static ?string $pluralModelLabel = 'Recetas';
+
+    protected static ?string $modelLabel = 'Receta';
 
     public static function form(Schema $schema): Schema
     {

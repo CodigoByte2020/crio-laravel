@@ -13,16 +13,21 @@ use App\Models\Product;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
 class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-shopping-bag';
 
     protected static ?string $recordTitleAttribute = 'nombre';
+
+    protected static ?string $navigationLabel = 'Productos';
+
+    protected static ?string $pluralModelLabel = 'Productos';
+
+    protected static ?string $modelLabel = 'Producto';
 
     public static function form(Schema $schema): Schema
     {

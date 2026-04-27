@@ -40,8 +40,8 @@
                            'border-radius: 20px',
                            'padding: 4px 16px',
                            'margin-right: 6px',
-                           'background-color: orange' => $categoryId == null,
-                           'border-color: orange'     => $categoryId == null,
+                           'background-color: #ff6c0a;' => $categoryId == null,
+                           'border-color: #ff6c0a;'     => $categoryId == null,
                        ])>
                         Todas
                     </a>
@@ -53,8 +53,8 @@
                                'border-radius: 20px',
                                'padding: 4px 16px',
                                'margin-right: 6px',
-                               'background-color: orange' => $categoryId == $category->id,
-                               'border-color: orange'     => $categoryId == $category->id,
+                               'background-color: #ff6c0a;' => $categoryId == $category->id,
+                               'border-color: #ff6c0a;'     => $categoryId == $category->id,
                            ])>
                             {{ $category->name }}
                         </a>

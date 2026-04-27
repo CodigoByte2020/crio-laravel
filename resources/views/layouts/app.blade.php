@@ -8,6 +8,9 @@
     <meta name="description" content="{{ $description ?? '' }}">
     <title>{{ $title ?? 'Grupo Crío' }} | Grupo Crío</title>
 
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
     <!-- CSS del proyecto -->
     <link rel="stylesheet" href="{{ asset('css/estilos.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/estilos.modal.css') }}">
@@ -81,7 +84,7 @@
                 </li>
                 <li class="site-header__linklist-item">
                     <a href="/recipes/kanban" class="site-header__link pollo">
-                        <img src="/assets/img/menu/recipes.png" alt="Grupo Crío" class="site-header__link-image">
+                        <img src="/assets/img/menu/icon_recipe.png" alt="Grupo Crío" class="site-header__link-image">
                         <p class="site-header__link-text"><b>Recetas</b></p>
                     </a>
                 </li>
@@ -198,7 +201,7 @@
                 <!-- <a href="/" class="site-footer-domain">www.crio.com.mx</a> -->
             </div>
         </div>
-   </footer>
+    </footer>
 
 <!-- 1. Variables globales -->
 <script>

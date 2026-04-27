@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Recipes\Schemas;
 
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
@@ -39,12 +38,7 @@ class RecipeForm
                     ->nullable(),
                 Toggle::make('published')
                     ->required()
-                    ->label('Publicado'), 
-
-                FileUpload::make('image')
-                    ->image()
-                    ->disk('public')
-                    ->label('Imagen'),
+                    ->label('Publicado'),
             ]);
     }
 }

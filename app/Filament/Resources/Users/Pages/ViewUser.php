@@ -16,4 +16,4 @@ class ViewUser extends ViewRecord
             EditAction::make(),
         ];
     }
-} 
+}
