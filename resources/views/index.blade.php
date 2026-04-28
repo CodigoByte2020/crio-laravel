@@ -740,13 +740,13 @@
 
     </div>
 
-    <a href="/expendios" class="expendios">
-        <div class="expendios__content">
-            <img src="/assets/img/home/expendios/Crio_expendio.png" alt="Crio expendio">
-        </div>
-    </a>
-
-
+{{-- 
+<a href="/expendios" class="expendios">
+    <div class="expendios__content">
+        <img src="/assets/img/home/expendios/Crio_expendio.png" alt="Crio expendio">
+    </div>
+</a>
+--}}
 
 
 </section>
