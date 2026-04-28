@@ -765,6 +765,7 @@
                     <p class="lb__description">Registrate y sube tu curriculum en formato PDF y forma parte del equipo crío. Escribe tus datos:</p>
                     <div class="lb__info">
                         <form class="lb__form form" method="post" id="form-solicitud" enctype="multipart/form-data">
+                            @csrf
                             <fieldset>
                                 <div class="form__field with-image">
                                     <div class="form__field-container">
@@ -831,6 +832,7 @@
                                 <div class="lb__submit text-center">
                                     <button type="submit" class="button orange" id="lb-solicitud-submit">Enviar currículum</button>
                                 </div>
+                                
                             </fieldset>
                         </form>
                     </div>

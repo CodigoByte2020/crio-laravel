@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RecipeController;
+use App\Http\Controllers\CurriculumController;
 
 // Función helper para detectar mobile (si no quieres usar el helper global aún)
 if (!function_exists('isMobile')) {
@@ -52,6 +53,9 @@ Route::post('/send-contact', [App\Http\Controllers\ContactController::class, 'se
 Route::get('/productos/{categoria}', [HomeController::class, 'catalogo'])
     ->name('catalogo')
     ->where('categoria', 'pollo|huevo');
+
+
+Route::post('/send-solicitud', [CurriculumController::class, 'send'])->name('solicitud.send');
 
 Route::get('/recipes/kanban', [RecipeController::class, 'recipes_kanban'])->name('recipes.kanban');
 Route::get('/recipes/detail/{recipeId}', [RecipeController::class, 'recipe_detail'])->name('recipes.detail');

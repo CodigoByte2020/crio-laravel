@@ -74,6 +74,6 @@ class HomeController extends Controller
             'menu_position' => 'top',
             'is_mobile'    => $this->agent->isMobile()
         ]);
-    
-    dd(config('services.turnstile.sitekey'));
-}
+    }
+
+}  // ← cierra la clase HomeController
