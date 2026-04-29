@@ -23,36 +23,36 @@ class ContactController extends Controller
         ]);
 
 
-        
-// Verificar token con Cloudflare
-$turnstile = Http::withOptions(['verify' => false])
-    ->asForm()
-    ->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
-        'secret'   => config('services.turnstile.secret'),
-        'response' => $request->input('cf-turnstile-response'),
-        'remoteip' => $request->ip(),
-    ]);
 
-Log::info('Turnstile response', $turnstile->json() ?? []);
+        // Verificar token con Cloudflare
+        $turnstile = Http::withOptions(['verify' => false])
+            ->asForm()
+            ->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
+                'secret'   => config('services.turnstile.secret'),
+                'response' => $request->input('cf-turnstile-response'),
+                'remoteip' => $request->ip(),
+            ]);
 
-if (! $turnstile->json('success')) {
-    return response()->json([
-        'error'  => 'Captcha inválido',
-        'detail' => $turnstile->json()
-    ], 422);
-}
+        Log::info('Turnstile response', $turnstile->json() ?? []);
 
-$data = $request->only(['name', 'tel', 'mail', 'location', 'message', 'sendto']);
+        if (! $turnstile->json('success')) {
+            return response()->json([
+                'error'  => 'Captcha inválido',
+                'detail' => $turnstile->json()
+            ], 422);
+        }
 
-$sendto = $this->resolveSendto($data['sendto']);
+        $data = $request->only(['name', 'tel', 'mail', 'location', 'message', 'sendto']);
 
-Mail::to($sendto['to'])
-    ->cc($sendto['cc'])
-    ->bcc('dsaldana@dtb-c.com')
-    ->send(new ContactMail($data));
+        $sendto = $this->resolveSendto($data['sendto']);
 
-return response('enviado', 200);
-  }
+        Mail::to($sendto['to'])
+            ->cc($sendto['cc'])
+            ->bcc('dsaldana@dtb-c.com')
+            ->send(new ContactMail($data));
+
+        return response('enviado', 200);
+    }
     private function resolveSendto(string $sendto): array
     {
         $cc = 'mperez@crio.com.mx';

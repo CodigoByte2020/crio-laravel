@@ -3315,14 +3315,11 @@ var UI = (function () {
                     },
                     500,
                 );
-                _this.$.product.fadeOut(400, function () {
-                    setTimeout(function () {
-                        filter == "all"
-                            ? _this.$.product.fadeIn()
-                            : _this.$.product.filter("." + filter).fadeIn();
-                        callback();
-                    }, 500);
-                });
+                _this.$.product.hide();
+                filter == "all"
+                    ? _this.$.product.show()
+                    : _this.$.product.filter("." + filter).show();
+                callback();
             },
         },
         {
