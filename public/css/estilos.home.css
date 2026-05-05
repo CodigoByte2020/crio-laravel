@@ -380,11 +380,16 @@
 	display:flex;
 	-ms-flex-align:center;
 	align-items:center;
-	border-radius:10px 0px 0px 30px;
 	overflow:hidden;
 	text-align:left;
 	box-shadow:5px 5px 6px rgba(0,0,0,0.4);
 	color:#FFF
+}
+.product__grid-item.huevo {
+	border-radius:10px 0px 0px 30px;
+}
+.product__grid-item.pollo {
+	border-radius:0px 10px 30px 0px;
 }
 .products__grid-item:hover .products__grid-item__image:not(.hover) {
 	transform:scale(1.1);
@@ -395,10 +400,16 @@
 	opacity:1
 }
 .products__grid-item:hover.huevo .products__grid-item__title,.products__grid-item:hover.huevo .products__grid-item__description,.products__grid-item:hover.huevo .products__grid-item__description span {
-	color:#0032a0
+	color:#FFF
 }
 .products__grid-item:hover.pollo .products__grid-item__title,.products__grid-item:hover.pollo .products__grid-item__title span,.products__grid-item:hover.pollo .products__grid-item__description,.products__grid-item:hover.pollo .products__grid-item__description span {
 	color:#FFF
+}
+.products__grid-item:hover.huevo .products__grid-item__title {
+	color: #fdc424;
+}
+.products__grid-item:hover.pollo .products__grid-item__title {
+	color: #fdc424;
 }
 .products__grid-item__text-wrapper {
 	position:absolute;

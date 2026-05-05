@@ -289,7 +289,7 @@
                             <div class="products__grid-item__text-wrapper">
                                 <p class="products__grid-item__title title-huevo">Huevo</p>
                                 <p class="products__grid-item__description description-huevo">Fresco de granja <span>Delicioso y nutritivo</span></p>
-                                <a href="/productos/pollo" class="products__grid-item__cta button red">Hacer pedido</a>
+                                <a href="/productos/pollo" class="products__grid-item__cta button red">CATÁLOGO DE PRODUCTOS</a>
                             </div>
                         </a>
                     </div>
@@ -334,7 +334,7 @@
                             <div class="products__grid-item__text-wrapper">
                                 <p class="products__grid-item__title title-pollo">Pollo</p>
                                 <p class="products__grid-item__description description-pollo">Prepara deliciosas recetas <span>Naturalmente fresco.</span></p>
-                                <a href="/productos/pollo" class="products__grid-item__cta button red ">Hacer pedido</a>
+                                <a href="/productos/pollo" class="products__grid-item__cta button red ">CATÁLOGO DE PRODUCTOS</a>
                             </div>
                         </a>
                     </div>
@@ -389,7 +389,7 @@
 
             <div class="rapidines__bottom container pos-r animatedParent animateOnce floating_button_control">
                 <div class="rapidines__cta animated growIn delay-1000">
-                    <a href="/productos/pollo" class="button orange animated fadeIn go">Hacer pedido</a>
+                    <a href="/productos/pollo" class="button orange animated fadeIn go">CATÁLOGO DE PRODUCTOS</a>
                 </div>
             </div>
         </div>
