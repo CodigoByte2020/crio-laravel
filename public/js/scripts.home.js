@@ -565,6 +565,7 @@ var home = function() {
                 grabCursor: true,
                 loop: true,
                 spaceBetween: 0,
+                touchStartPreventDefault: false,
                 navigation: {
                     nextEl: "#swiper-intro-top .swiper-button-next",
                     prevEl: "#swiper-intro-top .swiper-button-prev"
@@ -839,8 +840,10 @@ $(window).on("load", function () {
     // Inicializar home una sola vez
     if (!window.homeInitialized) {
         window.homeInitialized = true;
-        home.startAnimation();
-        home.kitchen();
+        if (!isMobile) {
+            home.startAnimation();
+            home.kitchen();
+        }
         home.intro();
         home.rapidines();
         home.granja();
