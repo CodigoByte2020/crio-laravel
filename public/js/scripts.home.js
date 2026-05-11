@@ -565,7 +565,6 @@ var home = function() {
                 grabCursor: true,
                 loop: true,
                 spaceBetween: 0,
-                touchStartPreventDefault: false,
                 navigation: {
                     nextEl: "#swiper-intro-top .swiper-button-next",
                     prevEl: "#swiper-intro-top .swiper-button-prev"
