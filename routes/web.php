@@ -13,15 +13,7 @@ if (!function_exists('isMobile')) {
     }
 }
 
-// Ruta principal
-Route::get('/', function () {
-    return view('index', [
-        'title' => 'Inicio',
-        'description' => 'Página principal de Grupo Crío',
-        'menu_position' => 'top',
-        'is_mobile' => isMobile()  
-    ]);
-});
+Route::get('/', [HomeController::class, 'index']);
 
 // Ruta de historia
 Route::get('/historia', function () {

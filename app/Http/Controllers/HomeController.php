@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Models\Slide;
 use Jenssegers\Agent\Agent;
 
 class HomeController extends Controller
@@ -16,11 +17,23 @@ class HomeController extends Controller
 
     public function index()
     {
+        $slides = Slide::whereIn('section', ['main_banner', 'networks'])
+            ->orderBy('section')
+            ->orderBy('order')
+            ->get()
+            ->groupBy('section');
+
+        $bannerSlides = $slides->get('main_banner');
+        $networkSlides = $slides->get('networks');
+
+
         return view('index', [
             'title' => 'Inicio',
             'description' => 'Página principal de Grupo Crío',
             'menu_position' => 'top',
-            'is_mobile' => $this->agent->isMobile()
+            'is_mobile' => $this->agent->isMobile(),
+            'bannerSlides' => $bannerSlides,
+            'networkSlides' => $networkSlides,
         ]);
     }
 
@@ -75,5 +88,4 @@ class HomeController extends Controller
             'is_mobile'    => $this->agent->isMobile()
         ]);
     }
-
-}  // ← cierra la clase HomeController
+}

@@ -158,46 +158,28 @@
             <div class="intro__swiper intro__top animatedParent animateOnce" id="home-intro-top">
                 <div class="swiper-container animated fadeInDown" id="swiper-intro-top">
                     <div class="swiper-wrapper">
-                        <div class="swiper-slide">
-                            <picture class="lazy">
-                                <source type="image/png" media="(max-width: 480px)" data-srcset="/assets/img/home/fold1/slide1-480.png">
-                                <source type="image/png" media="(max-width: 768px)" data-srcset="/assets/img/home/fold1/slide1-768.png">
-                                <source type="image/png" media="(max-width: 1024px)" data-srcset="/assets/img/home/fold1/slide1-1024.png">
-                                <source type="image/png" media="(max-width: 1400px)" data-srcset="/assets/img/home/fold1/slide1-1400.png">
-                                <source data-srcset="/assets/img/home/fold1/slide1-1400.png" type="image/png">
-                                <img data-srcset="/assets/img/home/fold1/slide1-1400.png" alt="Grupo Crío">
-                            </picture>
-                        </div>
-                        <div class="swiper-slide">
-                            <picture class="lazy">
-                                <source type="image/png" media="(max-width: 480px)" data-srcset="/assets/img/home/fold1/slide2-480.png">
-                                <source type="image/png" media="(max-width: 768px)" data-srcset="/assets/img/home/fold1/slide2-768.png">
-                                <source type="image/png" media="(max-width: 1024px)" data-srcset="/assets/img/home/fold1/slide2-1024.png">
-                                <source type="image/png" media="(max-width: 1400px)" data-srcset="/assets/img/home/fold1/slide2-1400.png">
-                                <source data-srcset="/assets/img/home/fold1/slide2-1400.png" type="image/png">
-                                <img data-srcset="/assets/img/home/fold1/slide2-1400.png" alt="Grupo Crío">
-                            </picture>
-                        </div>
-                        <div class="swiper-slide">
-                            <picture class="lazy">
-                                <source type="image/png" media="(max-width: 480px)" data-srcset="/assets/img/home/fold1/slide3-480.png">
-                                <source type="image/png" media="(max-width: 768px)" data-srcset="/assets/img/home/fold1/slide3-768.png">
-                                <source type="image/png" media="(max-width: 1024px)" data-srcset="/assets/img/home/fold1/slide3-1024.png">
-                                <source type="image/png" media="(max-width: 1400px)" data-srcset="/assets/img/home/fold1/slide3-1400.png">
-                                <source data-srcset="/assets/img/home/fold1/slide3-1400.png" type="image/png">
-                                <img data-srcset="/assets/img/home/fold1/slide3-1400.png" alt="Grupo Crío">
-                            </picture>
-                        </div>
-                        <div class="swiper-slide">
-                            <picture class="lazy">
-                                <source type="image/png" media="(max-width: 480px)" data-srcset="/assets/img/home/fold1/slide4-480.png">
-                                <source type="image/png" media="(max-width: 768px)" data-srcset="/assets/img/home/fold1/slide4-768.png">
-                                <source type="image/png" media="(max-width: 1024px)" data-srcset="/assets/img/home/fold1/slide4-1024.png">
-                                <source type="image/png" media="(max-width: 1400px)" data-srcset="/assets/img/home/fold1/slide4-1400.png">
-                                <source data-srcset="/assets/img/home/fold1/slide4-1400.png"type="image/png">
-                                <img data-srcset="/assets/img/home/fold1/slide4-1400.png" alt="Grupo Crío">
-                            </picture>
-                        </div>
+                        @if ($bannerSlides)
+                            @foreach ($bannerSlides as $slide)
+                                <div class="swiper-slide">
+                                    <picture class="lazy">
+                                        <img src="{{ Storage::url($slide->original_image) }}" alt="Grupo Crío" style="width: 100%; height: auto;">
+                                    </picture>
+                                </div>
+                            @endforeach
+                        @else
+                            @foreach (['slide1', 'slide2', 'slide3', 'slide4'] as $slide)
+                                <div class="swiper-slide">
+                                    <picture class="lazy">
+                                        <source type="image/png" media="(max-width: 480px)" data-srcset="/assets/img/home/fold1/{{ $slide }}-480.png">
+                                        <source type="image/png" media="(max-width: 768px)" data-srcset="/assets/img/home/fold1/{{ $slide }}-768.png">
+                                        <source type="image/png" media="(max-width: 1024px)" data-srcset="/assets/img/home/fold1/{{ $slide }}-1024.png">
+                                        <source type="image/png" media="(max-width: 1400px)" data-srcset="/assets/img/home/fold1/{{ $slide }}-1400.png">
+                                        <source data-srcset="/assets/img/home/fold1/{{ $slide }}-1400.png" type="image/png">
+                                        <img data-srcset="/assets/img/home/fold1/{{ $slide }}-1400.png" alt="Grupo Crío">
+                                    </picture>
+                                </div>
+                            @endforeach
+                        @endif
                     </div>
                     <div class="swiper-button-prev swiper-button animated growIn fast delay-1000"></div>
                     <div class="swiper-button-next swiper-button animated growIn fast delay-1250"></div>
@@ -206,6 +188,23 @@
             </div>
             <div class="intro__swiper intro__bottom pos-r zi-2 animatedParent animateOnce" id="home-intro-bottom">
                 <div class="swiper-container min-w-full" id="swiper-intro-bottom">
+                    @if ($networkSlides)
+                        @php $delay = 250; @endphp
+                        <div class="swiper-wrapper">
+                            @foreach ($networkSlides as $slide)
+                                <div class="swiper-slide animated fadeInDownShort delay-{{ $delay }}">
+                                    <a href="{{ $slide->link }}" target="_blank">
+                                        <div class="intro__bottom-item">
+                                            <picture class="lazy">
+                                                <img src="{{ Storage::url($slide->original_image) }}" alt="Grupo Crío" style="width: 100%; height: auto;">
+                                            </picture>
+                                        </div>
+                                    </a>
+                                </div>
+                                @php $delay += 250; @endphp
+                            @endforeach
+                        </div>
+                    @else
                     <div class="swiper-wrapper">
                         <div class="swiper-slide animated fadeInDownShort delay-250">
                             <div class="intro__bottom-item">
@@ -216,26 +215,27 @@
                                 </a>
                             </div>
                         </div>
-                        <div class="swiper-slide animated fadeInDownShort delay-500">
-                            <a href="https://www.instagram.com/crio.mx/" target="_blank">
-                                <div class="intro__bottom-item">
-                                    <picture class="lazy">
-                                        <img src="/assets/img/home/fold1/instagram.png" alt="instagram crio">
-                                    </picture>
-                                </div>
-                            </a>
+                            <div class="swiper-slide animated fadeInDownShort delay-500">
+                                <a href="https://www.instagram.com/crio.mx/" target="_blank">
+                                    <div class="intro__bottom-item">
+                                        <picture class="lazy">
+                                            <img src="/assets/img/home/fold1/instagram.png" alt="instagram crio">
+                                        </picture>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="swiper-slide animated fadeInDownShort delay-750">
+                                <a href="https://www.facebook.com/GrupoCrio/" target="_blank">
+                                    <div class="intro__bottom-item">
+                                        <picture class="lazy">
+                                            <source data-srcset="/assets/img/home/fold1/facebook.png" type="image/png">
+                                            <img data-srcset="/assets/img/home/fold1/facebook.png" alt="Grupo Crío">
+                                        </picture>
+                                    </div>
+                                </a>
+                            </div>
                         </div>
-                        <div class="swiper-slide animated fadeInDownShort delay-750">
-                            <a href="https://www.facebook.com/GrupoCrio/" target="_blank">
-                                <div class="intro__bottom-item">
-                                    <picture class="lazy">
-                                        <source data-srcset="/assets/img/home/fold1/facebook.png" type="image/png">
-                                        <img data-srcset="/assets/img/home/fold1/facebook.png" alt="Grupo Crío">
-                                    </picture>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
+                    @endif
                     <div class="swiper-button-prev swiper-button animated growIn fast delay-1250"></div>
                     <div class="swiper-button-next swiper-button animated growIn fast delay-1500"></div>
                 </div>
