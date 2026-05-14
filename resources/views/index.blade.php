@@ -341,7 +341,9 @@
                 </div>
             </div>
 
-        </div>
+        </div>  <!-- Cierre del contenedor "pos-r animatedParent animateOnce" del grid de productos, FUERA del comentario -->
+
+        <!--
         <div class="rapidines_background">
             <div class="rapidines container pos-r zi-2 animatedParent animateOnce">
                 <div class="rapidines__top">
@@ -354,7 +356,6 @@
                     <div class="swiper-wrapper">
                         <div class="swiper-slide">
                             <picture class="lazy">
-                                <!-- Corregir las 1024 y 768 por el borde blanco de las 3 imagenes diferentes -->
                                 <source type="image/png" media="(max-width: 480px)" data-srcset="/assets/img/home/rapidines/Rapidin_Mockup_Ajo_Perejil-480.png">
                                 <source type="image/png" media="(max-width: 768px)" data-srcset="/assets/img/home/rapidines/Rapidin_Mockup_Ajo_Perejil_768.png">
                                 <source type="image/png" media="(max-width: 1024px)" data-srcset="/assets/img/home/rapidines/Rapidin_Mockup_Ajo_Perejil-1024.png">
@@ -393,9 +394,14 @@
                 </div>
             </div>
         </div>
-    </div>
+        </div>
+        -->
+
+           </div>
 
     <div class="certs">
+
+<div style="height: 20px; background-color: #ffffff !important; position: relative; z-index: 3;"></div>
 
         <div class="certs__bg">
             <div class="certs__bg-video__wrapper">

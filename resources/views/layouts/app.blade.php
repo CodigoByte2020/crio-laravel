@@ -187,7 +187,7 @@
             <div class="site-footer-content__left d-flex">
                 <!-- <div class="site-footer-logo"><img class="site-footer-logo__image" src="/assets/img/footer/logo.png" alt="Grupo Crío"></div> -->
                 <div class="site-footer-content__text">
-                    <p class="site-footer-title">Productora Nacional de Huevo S.A. de C.V.</p>
+                    <p class="site-footer-title">Oficinas corporativas:</p>
                     <p class="site-footer-address">Calle 18 Nº 205 A entre 29 y 31, Col. García Ginerés. C.P. 97070 <br>Mérida, Yucatán, México. Tel: (999) 942 1340</p>
                     <p class="site-footer-legal copyright">2019 &copy;&nbsp;Grupo Crío.</p>
                     <div class="site-footer-legal__links">

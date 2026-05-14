@@ -228,7 +228,7 @@
 }
 .kitchen {
 	position:relative;
-	overflow:hidden
+	overflow:hidden;
 }
 .kitchen__scene {
 	position:absolute;
@@ -775,7 +775,7 @@
 .certs__content {
 	position:relative;
 	z-index:2;
-	width:91.1458333333%;
+	width:110%;
 	padding:9% 25px 10%;
 	margin:0 auto
 }
