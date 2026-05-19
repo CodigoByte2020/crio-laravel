@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Slides\Tables;
 
+use App\Models\Slide;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -21,11 +22,7 @@ class SlidesTable
                 TextColumn::make('section')
                     ->sortable()
                     ->label('Sección')
-                    ->formatStateUsing(fn ($state) => match($state) {
-                        'main_banner' => 'Banner Principal',
-                        'networks' => 'Redes',
-                        default => $state,
-                    }),
+                    ->formatStateUsing(fn ($state) => Slide::SECTION_OPTIONS[$state] ?? $state),
                 ImageColumn::make('original_image')
                     ->label('Imagen')
                     ->disk('public'),
@@ -39,10 +36,7 @@ class SlidesTable
             ])
             ->filters([
                 SelectFilter::make('section')
-                    ->options([
-                        'main_banner' => 'Banner Principal',
-                        'networks' => 'Redes',
-                    ])
+                    ->options(Slide::SECTION_OPTIONS)
                     ->placeholder('Todos')
             ])
             ->recordActions([

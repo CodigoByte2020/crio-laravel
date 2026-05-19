@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Slides\Schemas;
 
+use App\Models\Slide;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -15,10 +16,7 @@ class SlideForm
             ->components([
                 Select::make('section')
                     ->label('Sección')
-                    ->options([
-                        'main_banner' => 'Banner Principal',
-                        'networks' => 'Redes',
-                    ])
+                    ->options(Slide::SECTION_OPTIONS)
                     ->required()
                     ->selectablePlaceholder(false)
                     ->default('main_banner'),

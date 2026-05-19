@@ -17,14 +17,14 @@ class HomeController extends Controller
 
     public function index()
     {
-        $slides = Slide::whereIn('section', ['main_banner', 'networks'])
+        $slides = Slide::whereIn('section', ['main_banner', 'secondary_banner'])
             ->orderBy('section')
             ->orderBy('order')
             ->get()
             ->groupBy('section');
 
         $bannerSlides = $slides->get('main_banner');
-        $networkSlides = $slides->get('networks');
+        $networkSlides = $slides->get('secondary_banner');
 
 
         return view('index', [
