@@ -22,16 +22,15 @@ class ContactMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            from: new \Illuminate\Mail\Mailables\Address('contacto@grupo-crio.com', 'Contacto Grupo Crío'),
             subject: 'Nuevo mensaje de grupo-crio.com - ' . $this->data['name'],
         );
     }
 
-public function content(): Content
-{
-    return new Content(
-        view: 'emails.contact',
-        with: ['data' => $this->data],
-    );
-}
+    public function content(): Content
+    {
+        return new Content(
+            view: 'emails.contact',
+            with: ['data' => $this->data],
+        );
+    }
 }

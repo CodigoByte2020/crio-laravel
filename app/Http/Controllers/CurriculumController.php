@@ -39,7 +39,7 @@ class CurriculumController extends Controller
         $sendto = $this->resolveSendto($request->location);
 
         Mail::to($sendto)
-            ->bcc('dsaldana@dtb-c.com')
+            ->bcc(['gmcontrpuma@gmail.com', 'david.palomar.dapp@gmail.com'])
             ->send(new CurriculumMail($data));
 
         return response('success');

@@ -8,7 +8,6 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Storage;
 
 class CurriculumMail extends Mailable
 {
@@ -19,10 +18,6 @@ class CurriculumMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            from: new \Illuminate\Mail\Mailables\Address(
-                'contacto@grupo-crio.com',
-                'Contacto Grupo Crío'
-            ),
             subject: 'Solicitud de empleo - ' . $this->data['name'],
         );
     }

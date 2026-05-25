@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Mail\ContactMail;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Http; //
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 class ContactController extends Controller
@@ -21,8 +21,6 @@ class ContactController extends Controller
             'sendto'                => 'required|in:huevo,pollo,proveedores,facturas,trabajo,quejas',
             'cf-turnstile-response' => 'required',
         ]);
-
-
 
         // Verificar token con Cloudflare
         $turnstile = Http::withOptions(['verify' => false])
@@ -48,7 +46,7 @@ class ContactController extends Controller
 
         Mail::to($sendto['to'])
             ->cc($sendto['cc'])
-            ->bcc('dsaldana@dtb-c.com')
+            ->bcc(['gmcontrpuma@gmail.com', 'david.palomar.dapp@gmail.com'])
             ->send(new ContactMail($data));
 
         return response('enviado', 200);

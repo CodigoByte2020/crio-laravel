@@ -52,3 +52,7 @@ Route::post('/send-solicitud', [CurriculumController::class, 'send'])->name('sol
 Route::get('/recipes/kanban', [RecipeController::class, 'recipes_kanban'])->name('recipes.kanban');
 Route::get('/recipes/detail/{recipeId}', [RecipeController::class, 'recipe_detail'])->name('recipes.detail');
 Route::post('/recipes/{recipeId}/rate', [RecipeController::class, 'rate_recipe'])->name('recipes.rate');
+
+Route::get('/mercadotecnia/qr', function () {
+    return redirect('https://linktr.ee/criomx');
+});
