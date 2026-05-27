@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\CurriculumController;
+use App\Models\Setting;
 
 // Función helper para detectar mobile (si no quieres usar el helper global aún)
 if (!function_exists('isMobile')) {
@@ -54,5 +55,6 @@ Route::get('/recipes/detail/{recipeId}', [RecipeController::class, 'recipe_detai
 Route::post('/recipes/{recipeId}/rate', [RecipeController::class, 'rate_recipe'])->name('recipes.rate');
 
 Route::get('/mercadotecnia/qr', function () {
-    return redirect('https://linktr.ee/criomx');
+    $url = Setting::get('mercadotecnia_qr', 'https://linktr.ee/criomx');
+    return redirect($url);
 });
